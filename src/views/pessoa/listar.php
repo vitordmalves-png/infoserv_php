@@ -20,6 +20,11 @@
       </div>
       <div class="modal-body">
             <form method="POST" action="<?= escapar($action) ?>">
+                
+                <div>
+                    <label>ID</label>
+                    <input ></input> //Completar =============================================================================================================================================================================================================================================================================================================================================================
+                </div>
                 <div>
                     <label>Nome</label>
                     <input
@@ -67,26 +72,5 @@
     <p>Nenhuma pessoa encontrada.</p>
 <?php else: ?>
     <table id="tabelaPessoas" class="table table-striped mb-0" border="1" cellpadding="8 tabelaPessoas">
-        <tr>
-            <th>ID</th>
-            <th>Nome</th>
-            <th>E-mail</th>
-            <th>Telefone</th>
-            <th>Ações</th>
-        </tr>
-
-        <?php foreach ($dados as $pessoa): ?>
-            <tr>
-                <td><?= escapar($pessoa->getId()) ?></td>
-                <td><?= escapar($pessoa->getNome()) ?></td>
-                <td><?= escapar($pessoa->getEmail()) ?></td>
-                <td><?= escapar($pessoa->getTelefone()) ?></td>
-                <td>
-                    <button value="<?= escapar($pessoa->getId())  ?>" type="button" class="btn btn-warning btnEditar">Editar</button>
-                    <button value="<?= escapar($pessoa->getId())  ?>" type="button" class="btn btn-danger btnExcluir">Excluir</button>
-                    </form>
-                </td>
-            </tr>
-        <?php endforeach; ?>
     </table>
 <?php endif; ?>

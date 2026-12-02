@@ -14,7 +14,8 @@ return [
     ['POST', '/funcionarios/{id}', [$funcionarioController, 'atualizar']],
     ['POST', '/funcionarios/{id}/deletar', [$funcionarioController, 'deletar']],
 
-    ['GET', '/pessoas', [$pessoaController, 'listar']],
+    ['GET', '/pessoas', [$pessoaController, 'index']],
+    ['GET', '/pessoas/listar', [$pessoaController, 'listar']],
     ['GET', '/pessoas/novo', [$pessoaController, 'novo']],
     ['POST', '/pessoas', [$pessoaController, 'criar']],
     ['GET', '/pessoas/{id}/editar', [$pessoaController, 'editar']],

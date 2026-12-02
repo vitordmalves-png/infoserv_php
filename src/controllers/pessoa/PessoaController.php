@@ -10,26 +10,26 @@ class PessoaController extends BaseController
         $this->pessoaModel = $pessoaModel;
     }
 
-    public function listar(): void
+    public function index(): void
+    {
+        $dados["pagina"] = "pessoa/listar";
+        $dados["titulo"] = "Sistema Infoserv - Pessoas";
+        $this->view("principal", $dados);
+    }
+
+    public function listar()
     {
         try {
-            $registros = $this->pessoaModel->listar();
-            $pessoas = $this->criarEntidades($this->entity, $registros);
+            $pessoas = $this->pessoaModel->listar();
         } catch (Exception $erro) {
             $pessoas = [];
 
             $this->mensagemErro("Erro ao listar pessoas: " . $erro->getMessage());
         }
 
-        $dados["pagina"] = "pessoa/listar";
-        $dados["titulo"] = "Sistema Infoserv - Pessoas";
-        $dados["dados"] = $pessoas;
-
-        $this->view("principal", $dados);
-
-        // $this->view("pessoa/listar", [
-        //     "pessoas" => $pessoas,
-        // ]);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($pessoas);
+        exit();
     }
 
     public function novo(): void
